@@ -33,7 +33,7 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import { execFile } from 'node:child_process';
 import { createServer } from 'node:http';
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -394,6 +394,7 @@ async function selfTest() {
     '/clean/': GOOD_PAGE,
     '/es/clean/': GOOD_PAGE,
     '/one/': ONE_PAGE,
+    '/es/one/': ONE_PAGE,
     '/two/': TWO_PAGE,
     '/ext/': externalPage(`${externalBase}/pic.svg`),
     '/boomy/': scriptPage(`${externalBase}/boom.js`),
@@ -418,10 +419,16 @@ async function selfTest() {
   const withException = (patch) => validateExceptions({ exceptions: [{ ...VALID_EXCEPTION, ...patch }] }, TODAY);
   const imageAltFailures = (r) => r.failures.filter((f) => f.endsWith(': image-alt')).length;
   const dir = mkdtempSync(join(tmpdir(), 'a11y-selftest-'));
+  // Command-line cases must never read the repository's real exceptions.json: an approved entry
+  // there would "match nothing" on the fixture site and fail the self-test. Unless a case brings
+  // its own file, it gets an empty one.
+  const emptyFile = join(dir, 'empty.json');
+  writeFileSync(emptyFile, JSON.stringify({ exceptions: [] }));
   // Not spawnSync: this process also serves the fixture site, so it must stay responsive.
   const cli = (...args) =>
     new Promise((resolve) => {
-      execFile(process.execPath, [SELF, ...args], { timeout: 180000 }, (err, stdout, stderr) => {
+      const own = args.includes('--base-url') && !args.includes('--exceptions') ? ['--exceptions', emptyFile] : [];
+      execFile(process.execPath, [SELF, ...own, ...args], { timeout: 180000 }, (err, stdout, stderr) => {
         const code = !err ? 0 : err.killed ? -1 : typeof err.code === 'number' ? err.code : 1;
         resolve({ code, out: `${stdout}${stderr}` });
       });
@@ -562,12 +569,45 @@ async function selfTest() {
     test('cli: a missing exceptions file is a setup error (exit 2)', absent.code === 2 && /not found/.test(absent.out), `${absent.code}: ${absent.out.slice(0, 120)}`);
     const dangling = await cli('--base-url', base, '--exceptions', '--no-states');
     test('cli: --exceptions followed by a flag is a usage error (exit 2)', dangling.code === 2, `${dangling.code}`);
+    // Exception problems alone must change the exit code: these entries match (so nothing else
+    // fails) and differ only in whether they have expired.
+    const entriesFile = (name, dates) => {
+      const file = join(dir, name);
+      writeFileSync(file, JSON.stringify({ exceptions: ['/one/', '/es/one/'].map((path) => ({ ...VALID_EXCEPTION, path, ...dates })) }));
+      return file;
+    };
+    const day = (offset) => new Date(Date.now() + offset * DAY_MS).toISOString().slice(0, 10);
+    const onePage = ['--base-url', base, '--pages', '/one/', '--no-states', '--exceptions'];
+    const current = await cli(...onePage, entriesFile('current.json', { added: day(0), review_by: day(30) }));
+    test('cli: matching, current exceptions pass (exit 0)', current.code === 0 && /2 exceptions in use/.test(current.out), `${current.code}: ${current.out.slice(-300)}`);
+    const lapsed = await cli(...onePage, entriesFile('lapsed.json', { added: '2020-01-01', review_by: '2020-02-01' }));
+    test('cli: matching but expired exceptions fail (exit 1)', lapsed.code === 1 && /has passed/.test(lapsed.out) && !/matched nothing/.test(lapsed.out) && !/image-alt \[/.test(lapsed.out), `${lapsed.code}: ${lapsed.out.slice(-300)}`);
+
+    // A typo must never silently switch a check off.
+    for (const [name, extra] of [
+      ['a misspelled flag', ['--expect-audit', '52']],
+      ['--flag=value form', ['--expect-audits=52']],
+      ['a stray argument', ['52']],
+      ['a repeated flag', ['--expect-audits', '4', '--expect-audits', '0']],
+    ]) {
+      const r = await cli('--base-url', base, '--pages', '/clean/', '--no-states', ...extra);
+      test(`cli: ${name} is a usage error (exit 2)`, r.code === 2 && /Usage/.test(r.out), `${r.code}: ${r.out.slice(0, 160)}`);
+    }
+
+    // --pages cannot produce an empty or padded pass, and a narrowed run says so.
+    for (const [name, list] of [['an empty page list', ','], ['a repeated page', '/clean/,/clean/'], ['a page without a leading slash', 'clean/']]) {
+      const r = await cli('--base-url', base, '--pages', list, '--no-states');
+      test(`cli: ${name} is a usage error (exit 2)`, r.code === 2 && /Usage/.test(r.out), `${r.code}: ${r.out.slice(0, 160)}`);
+    }
+    test('cli: a narrowed run is labelled in its output', /NARROWED DEBUG RUN/.test(cleanCli.out), cleanCli.out.slice(-300));
+
     const oneDoc = await cli('--base-url', `${base}/ok1`, '--no-states');
     test('cli: a sitemap with one document page is a setup error (exit 2)', oneDoc.code === 2 && /fewer than two document pages/.test(oneDoc.out), `${oneDoc.code}: ${oneDoc.out.slice(0, 160)}`);
   } finally {
     await browser.close();
     site.close();
     external.close();
+    rmSync(dir, { recursive: true, force: true });
   }
 
   for (const r of results) console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.name}${r.ok ? '' : `: ${r.detail}`}`);
@@ -603,6 +643,7 @@ async function audit(base, exceptionsFile, { expectAudits, pages: onlyPages, noS
   }
   const all = [...problems, ...result.failures];
   console.log('');
+  if (onlyPages || noStates) console.log('NARROWED DEBUG RUN (--pages or --no-states): this is not the full accessibility check.');
   const summary = (map) => `${[...map.values()].reduce((a, b) => a + b, 0)} request(s)${map.size ? ` (${[...map].map(([h, n]) => `${h} x${n}`).join(', ')})` : ''}`;
   console.log(`Blocked ${summary(result.blocked)} to other origins; allowed ${summary(result.allowed)} to the site's own CDN.`);
   if (all.length) {
@@ -615,28 +656,48 @@ async function audit(base, exceptionsFile, { expectAudits, pages: onlyPages, noS
 }
 
 const args = process.argv.slice(2);
-function value(name) {
-  const i = args.indexOf(name);
-  if (i < 0) return undefined;
-  const v = args[i + 1];
-  if (v === undefined || v.startsWith('--')) usageError(`${name} needs a value`);
-  return v;
+const VALUE_FLAGS = new Set(['--base-url', '--expect-audits', '--exceptions', '--pages']);
+const SWITCHES = new Set(['--self-test', '--no-states']);
+
+// Every argument must be a known flag (given once) or the value of one, so a typo such as
+// --expect-audit cannot silently switch a guard off.
+function parseArgs(argv) {
+  const out = new Map();
+  for (let i = 0; i < argv.length; i++) {
+    const flag = argv[i];
+    if (!VALUE_FLAGS.has(flag) && !SWITCHES.has(flag)) usageError(`unknown argument ${flag}`);
+    if (out.has(flag)) usageError(`${flag} is given twice`);
+    if (SWITCHES.has(flag)) {
+      out.set(flag, true);
+      continue;
+    }
+    const v = argv[++i];
+    if (v === undefined || v.startsWith('--')) usageError(`${flag} needs a value`);
+    out.set(flag, v);
+  }
+  return out;
 }
 
-if (args.includes('--self-test')) {
+const opts = parseArgs(args);
+if (opts.has('--self-test')) {
   process.exit(await selfTest());
 }
-const baseArg = value('--base-url');
+const baseArg = opts.get('--base-url');
 if (!baseArg) usageError();
-const expectRaw = value('--expect-audits');
+const expectRaw = opts.get('--expect-audits');
 if (expectRaw !== undefined && !/^\d+$/.test(expectRaw)) usageError('--expect-audits needs a whole number');
-const pagesRaw = value('--pages');
+const pagesRaw = opts.get('--pages');
+const onlyPages = pagesRaw === undefined ? undefined : pagesRaw.split(',').filter(Boolean);
+if (onlyPages) {
+  if (!onlyPages.length || onlyPages.some((p) => !p.startsWith('/'))) usageError('--pages needs one or more paths that start with /');
+  if (new Set(onlyPages).size !== onlyPages.length) usageError('--pages lists a page twice');
+}
 try {
   process.exit(
-    await audit(baseArg.replace(/\/$/, ''), value('--exceptions') ?? join(HERE, 'exceptions.json'), {
+    await audit(baseArg.replace(/\/$/, ''), opts.get('--exceptions') ?? join(HERE, 'exceptions.json'), {
       expectAudits: expectRaw === undefined ? undefined : Number(expectRaw),
-      pages: pagesRaw === undefined ? undefined : pagesRaw.split(',').filter(Boolean),
-      noStates: args.includes('--no-states'),
+      pages: onlyPages,
+      noStates: opts.has('--no-states'),
     }),
   );
 } catch (e) {
