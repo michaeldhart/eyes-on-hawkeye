@@ -1,0 +1,23 @@
+name: Apiary gatekeeper
+# Keeps an issue's apiary:* state label valid and the human gates human-only.
+# Rules and limits: https://github.com/michaeldhart/apiary/blob/main/PLAN.md (section 10.3).
+# Pinned to a full commit of michaeldhart/apiary; move the pin only through a pull request.
+# Turn off without removing: set the repository variable APIARY_GATEKEEPER to "off".
+on:
+  issues:
+    types: [opened, labeled, unlabeled]
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+concurrency:
+  group: apiary-gatekeeper-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  gatekeeper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: michaeldhart/apiary/actions/gatekeeper@9d9764bf17a9cf7316bab02ec9f4f42c08ad29db
+        with:
+          switch: ${{ vars.APIARY_GATEKEEPER }}

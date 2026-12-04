@@ -1,0 +1,4 @@
+{
+  "approvers": ["michaeldhart"],
+  "automation": ["github-actions[bot]"]
+}
