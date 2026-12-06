@@ -1,4 +1,12 @@
 {
-  "approvers": ["michaeldhart"],
-  "automation": ["github-actions[bot]"]
+  "approvers": [
+    "michaeldhart"
+  ],
+  "automation": [
+    "github-actions[bot]"
+  ],
+  "project": {
+    "owner": "michaeldhart",
+    "number": 1
+  }
 }
