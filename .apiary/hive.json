@@ -8,5 +8,147 @@
   "project": {
     "owner": "michaeldhart",
     "number": 1
-  }
+  },
+  "tiers": [
+    {
+      "path": "README.md",
+      "tier": "R0"
+    },
+    {
+      "path": "Gemfile",
+      "tier": "R1"
+    },
+    {
+      "path": "Gemfile.lock",
+      "tier": "R1"
+    },
+    {
+      "path": "robots.txt",
+      "tier": "R1"
+    },
+    {
+      "path": "sitemap.xml",
+      "tier": "R1"
+    },
+    {
+      "path": "_layouts/**",
+      "tier": "R1"
+    },
+    {
+      "path": "_includes/**",
+      "tier": "R1"
+    },
+    {
+      "path": "assets/css/**",
+      "tier": "R1"
+    },
+    {
+      "path": "assets/js/**",
+      "tier": "R1"
+    },
+    {
+      "path": "_plugins/i18n.rb",
+      "tier": "R2"
+    },
+    {
+      "path": "assets/js/timeline.js",
+      "tier": "R2"
+    },
+    {
+      "path": "assets/js/search.js",
+      "tier": "R2"
+    },
+    {
+      "path": "search.*",
+      "tier": "R2"
+    },
+    {
+      "path": "timeline.*",
+      "tier": "R2"
+    },
+    {
+      "path": "_data/types.yml",
+      "tier": "R2"
+    },
+    {
+      "path": "_data/i18n/*.yml",
+      "tier": "R2"
+    },
+    {
+      "path": "scripts/add_document.py",
+      "tier": "R2"
+    },
+    {
+      "path": "scripts/make_og_card.py",
+      "tier": "R2"
+    },
+    {
+      "path": "_documents/**",
+      "tier": "R3"
+    },
+    {
+      "path": "_entries/**",
+      "tier": "R3"
+    },
+    {
+      "path": "_people/**",
+      "tier": "R3"
+    },
+    {
+      "path": "es/**",
+      "tier": "R3"
+    },
+    {
+      "path": "index.md",
+      "tier": "R3"
+    },
+    {
+      "path": "about.md",
+      "tier": "R3"
+    },
+    {
+      "path": "contact.md",
+      "tier": "R3"
+    },
+    {
+      "path": "_config.yml",
+      "tier": "R3"
+    },
+    {
+      "path": ".github/workflows/**",
+      "tier": "R3"
+    },
+    {
+      "path": "scripts/check_people.py",
+      "tier": "R3"
+    },
+    {
+      "path": "scripts/check_i18n.py",
+      "tier": "R3"
+    },
+    {
+      "path": "scripts/a11y/**",
+      "tier": "R3"
+    },
+    {
+      "path": "CLAUDE.md",
+      "tier": "R3"
+    },
+    {
+      "path": "docs/**",
+      "tier": "R3"
+    },
+    {
+      "path": ".claude/**",
+      "tier": "R3"
+    },
+    {
+      "path": ".apiary/**",
+      "tier": "R3"
+    },
+    {
+      "path": "assets/documents/**",
+      "tier": "R3"
+    }
+  ]
 }
