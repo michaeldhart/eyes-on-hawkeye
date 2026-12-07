@@ -27,7 +27,7 @@ jobs:
         with:
           persist-credentials: false
       - id: triage
-        uses: michaeldhart/apiary/actions/triage/agent@d75d19dc547a17fec6a27948c7d7861dfe279679
+        uses: michaeldhart/apiary/actions/triage/agent@98e102870e4a85376b4c46a283f08cfc9c2f481e
         with:
           claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           switch: ${{ vars.APIARY_TRIAGE }}
@@ -41,7 +41,7 @@ jobs:
       contents: read
       issues: write
     steps:
-      - uses: michaeldhart/apiary/actions/triage/post@d75d19dc547a17fec6a27948c7d7861dfe279679
+      - uses: michaeldhart/apiary/actions/triage/post@98e102870e4a85376b4c46a283f08cfc9c2f481e
         with:
           result: ${{ needs.agent.outputs.result }}
           started: ${{ needs.agent.outputs.started }}
