@@ -1,0 +1,49 @@
+name: Apiary plan
+on:
+  issues:
+    types: [labeled]
+concurrency:
+  group: apiary-plan-${{ github.event.issue.number }}
+  cancel-in-progress: false
+permissions: {}
+jobs:
+  agent:
+    if: github.event.label.name == 'apiary:ready'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      model: ${{ steps.plan.outputs.model }}
+      run: ${{ steps.plan.outputs.run }}
+      result: ${{ steps.plan.outputs.result }}
+      started: ${{ steps.plan.outputs.started }}
+      ended: ${{ steps.plan.outputs.ended }}
+      issue-sha: ${{ steps.plan.outputs.issue-sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - id: plan
+        uses: michaeldhart/apiary/actions/plan/agent@d7ea38ad45fbce03c3f743d12b73ffee23be8917
+        with:
+          claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          switch: ${{ vars.APIARY_PLAN }}
+  post:
+    needs: agent
+    if: always() && needs.agent.result != 'skipped' && (needs.agent.outputs.run == 'true' || needs.agent.result != 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: michaeldhart/apiary/actions/plan/post@d7ea38ad45fbce03c3f743d12b73ffee23be8917
+        with:
+          result: ${{ needs.agent.outputs.result }}
+          issue-sha: ${{ needs.agent.outputs.issue-sha }}
+          started: ${{ needs.agent.outputs.started }}
+          ended: ${{ needs.agent.outputs.ended }}
+          model: ${{ needs.agent.outputs.model }}
+          project-token: ${{ secrets.APIARY_PROJECT_TOKEN }}
