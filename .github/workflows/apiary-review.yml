@@ -1,0 +1,54 @@
+name: Apiary review
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review, synchronize]
+concurrency:
+  group: apiary-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+permissions: {}
+jobs:
+  agent:
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    outputs:
+      model: ${{ steps.review.outputs.model }}
+      run: ${{ steps.review.outputs.run }}
+      result: ${{ steps.review.outputs.result }}
+      started: ${{ steps.review.outputs.started }}
+      ended: ${{ steps.review.outputs.ended }}
+      head-sha: ${{ steps.review.outputs.head-sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # the default branch, because of pull_request_target
+        with:
+          persist-credentials: false
+      - id: review
+        uses: michaeldhart/apiary/actions/review/agent@3dafa1ae835603dafe6b3b191704fe9294a4e492
+        with:
+          claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          switch: ${{ vars.APIARY_REVIEW }}
+  post:
+    needs: agent
+    if: always() && needs.agent.result != 'skipped' && (needs.agent.outputs.run == 'true' || needs.agent.result != 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+      statuses: write
+    steps:
+      - uses: michaeldhart/apiary/actions/review/post@3dafa1ae835603dafe6b3b191704fe9294a4e492
+        with:
+          result: ${{ needs.agent.outputs.result }}
+          head-sha: ${{ needs.agent.outputs.head-sha }}
+          started: ${{ needs.agent.outputs.started }}
+          ended: ${{ needs.agent.outputs.ended }}
+          model: ${{ needs.agent.outputs.model }}
