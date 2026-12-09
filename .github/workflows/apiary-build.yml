@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
       # The hive's own setup goes here (install dependencies, and so on). It must leave the checkout clean.
       - id: build
-        uses: michaeldhart/apiary/actions/build/agent@24802221604baeecf3f05dc3550e92564f764b00
+        uses: michaeldhart/apiary/actions/build/agent@2bf82ed9502338b29e58cf176739e408c2b2640e
         with:
           claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           switch: ${{ vars.APIARY_BUILD }}
@@ -52,7 +52,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ needs.agent.outputs.base-sha }}   # the commit the worker started from
-      - uses: michaeldhart/apiary/actions/build/post@24802221604baeecf3f05dc3550e92564f764b00
+      - uses: michaeldhart/apiary/actions/build/post@2bf82ed9502338b29e58cf176739e408c2b2640e
         with:
           result: ${{ needs.agent.outputs.result }}
           patch: ${{ needs.agent.outputs.patch }}
