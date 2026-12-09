@@ -42,7 +42,7 @@ jobs:
     permissions:
       contents: read
       issues: write
-      pull-requests: read
+      pull-requests: write
       statuses: write
     steps:
       - uses: michaeldhart/apiary/actions/review/post@3dafa1ae835603dafe6b3b191704fe9294a4e492
