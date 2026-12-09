@@ -26,7 +26,7 @@ jobs:
         with:
           persist-credentials: false
       - id: plan
-        uses: michaeldhart/apiary/actions/plan/agent@d7ea38ad45fbce03c3f743d12b73ffee23be8917
+        uses: michaeldhart/apiary/actions/plan/agent@969a12be62772fe78b362b119030fe38c79d8673
         with:
           claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           switch: ${{ vars.APIARY_PLAN }}
@@ -39,7 +39,7 @@ jobs:
       contents: read
       issues: write
     steps:
-      - uses: michaeldhart/apiary/actions/plan/post@d7ea38ad45fbce03c3f743d12b73ffee23be8917
+      - uses: michaeldhart/apiary/actions/plan/post@969a12be62772fe78b362b119030fe38c79d8673
         with:
           result: ${{ needs.agent.outputs.result }}
           issue-sha: ${{ needs.agent.outputs.issue-sha }}
