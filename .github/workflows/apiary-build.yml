@@ -1,0 +1,66 @@
+name: Apiary build
+on:
+  issues:
+    types: [labeled]
+permissions: {}
+jobs:
+  agent:
+    if: github.event.label.name == 'apiary:plan-approved'
+    concurrency:   # on the job, so an unrelated label event (which skips this job) cannot displace a waiting build
+      group: apiary-build-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      model: ${{ steps.build.outputs.model }}
+      run: ${{ steps.build.outputs.run }}
+      result: ${{ steps.build.outputs.result }}
+      patch: ${{ steps.build.outputs.patch }}
+      patch-bytes: ${{ steps.build.outputs.patch-bytes }}
+      started: ${{ steps.build.outputs.started }}
+      ended: ${{ steps.build.outputs.ended }}
+      issue-sha: ${{ steps.build.outputs.issue-sha }}
+      base-sha: ${{ steps.build.outputs.base-sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      # The hive's own setup goes here (install dependencies, and so on). It must leave the checkout clean.
+      - id: build
+        uses: michaeldhart/apiary/actions/build/agent@24802221604baeecf3f05dc3550e92564f764b00
+        with:
+          claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          switch: ${{ vars.APIARY_BUILD }}
+          commands: |
+            Bash(python3 scripts/check_people.py)
+            Bash(python3 scripts/check_i18n.py)
+            Bash(python3 scripts/check_pdfs.py)
+  post:
+    needs: agent
+    if: always() && needs.agent.result != 'skipped' && (needs.agent.outputs.run == 'true' || needs.agent.result != 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.agent.outputs.base-sha }}   # the commit the worker started from
+      - uses: michaeldhart/apiary/actions/build/post@24802221604baeecf3f05dc3550e92564f764b00
+        with:
+          result: ${{ needs.agent.outputs.result }}
+          patch: ${{ needs.agent.outputs.patch }}
+          patch-bytes: ${{ needs.agent.outputs.patch-bytes }}
+          base-sha: ${{ needs.agent.outputs.base-sha }}
+          issue-sha: ${{ needs.agent.outputs.issue-sha }}
+          started: ${{ needs.agent.outputs.started }}
+          ended: ${{ needs.agent.outputs.ended }}
+          model: ${{ needs.agent.outputs.model }}
+          ci-workflow: ci.yml
+          project-token: ${{ secrets.APIARY_PROJECT_TOKEN }}
