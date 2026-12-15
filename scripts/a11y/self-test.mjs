@@ -130,11 +130,15 @@ export async function selfTest() {
     '/missing-ext/': externalPage(`${externalBase}/pic.svg`),
     '/refused/': scriptPage(`${refusedBase}/never.js`),
   };
-  // How many times each path was requested, and a path that always drops the connection.
+  // How many times each path was requested, and paths that drop the connection (the first time, or every time).
   const hits = new Map();
   const site = createServer((req, res) => {
     hits.set(req.url, (hits.get(req.url) ?? 0) + 1);
-    if (req.url === '/dead/') return req.socket.destroy();
+    if (req.url === '/dead/' || (req.url === '/flaky/' && hits.get(req.url) === 1)) return req.socket.destroy();
+    if (req.url === '/flaky/') {
+      res.writeHead(200, { 'content-type': 'text/html' });
+      return res.end(GOOD_PAGE);
+    }
     if (req.url === '/slow/') return setTimeout(() => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(GOOD_PAGE); }, 2500);
     if (req.url === '/missing-ext/') { res.writeHead(404, { 'content-type': 'text/html' }); return res.end(pagesByPath[req.url]); }
     if (req.url === '/sw.js') {
@@ -265,6 +269,8 @@ export async function selfTest() {
 
     test('a 404 is requested once, not retried', hits.get('/missing/') === 1, `requests: ${hits.get('/missing/')}`);
 
+    const flaky = await run(['/flaky/']);
+    test('a dropped connection is retried once and then passes', flaky.failures.length === 0 && flaky.audits === 1 && hits.get('/flaky/') === 2, `${flaky.failures.join('; ')} | requests: ${hits.get('/flaky/')}`);
     const dead = await run(['/dead/']);
     test('a connection that always drops fails after exactly one retry (two requests)', dead.failures.length === 1 && hits.get('/dead/') === 2, `${dead.failures.join('; ')} | requests: ${hits.get('/dead/')}`);
 

@@ -131,6 +131,7 @@ export const KNOWN_BLOCKED_HOSTS = new Set(['gc.zgo.at']);
 
 // Loading a page may take this long however short the wait for a state is.
 const NAVIGATION_TIMEOUT_MS = 30000;
+const RETRY_PAUSE_MS = 500;
 
 const withPrefix = (prefix, path) => (path === '/' ? `${prefix}/` : `${prefix}${path}`);
 
@@ -147,6 +148,8 @@ async function open(page, url) {
       return;
     } catch (e) {
       if (e.noRetry || attempt >= 1) throw e; // one retry on navigation errors only, never on violations or bad statuses
+      // Let the browser finish showing its error page first: a retry started at once is interrupted by it and fails too.
+      await page.waitForTimeout(RETRY_PAUSE_MS);
     }
   }
 }
