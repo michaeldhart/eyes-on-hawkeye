@@ -1,0 +1,3007 @@
+[
+  {
+    "year": 1500,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1501,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1502,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1503,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1504,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1505,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1506,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1507,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1508,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1509,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1510,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1511,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1512,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1513,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1514,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1515,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1516,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1517,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1518,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1519,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1520,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1521,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1522,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1523,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1524,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1525,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1526,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1527,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1528,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1529,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1530,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1531,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1532,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1533,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1534,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1535,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1536,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1537,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1538,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1539,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1540,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1541,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1542,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1543,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1544,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1545,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1546,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1547,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1548,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1549,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1550,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1551,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1552,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1553,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1554,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1555,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1556,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1557,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1558,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1559,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1560,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1561,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1562,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1563,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1564,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1565,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1566,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1567,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1568,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1569,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1570,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1571,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1572,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1573,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1574,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1575,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1576,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1577,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1578,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1579,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1580,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1581,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1582,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1583,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1584,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1585,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1586,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1587,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1588,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1589,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1590,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1591,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1592,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1593,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1594,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1595,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1596,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1597,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1598,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1599,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1600,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1601,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1602,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1603,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1604,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1605,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1606,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1607,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1608,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1609,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1610,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1611,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1612,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1613,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1614,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1615,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1616,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1617,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1618,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1619,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1620,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1621,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1622,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1623,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1624,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1625,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1626,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1627,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1628,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1629,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1630,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1631,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1632,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1633,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1634,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1635,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1636,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1637,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1638,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1639,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1640,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1641,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1642,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1643,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1644,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1645,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1646,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1647,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1648,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1649,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1650,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1651,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1652,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1653,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1654,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1655,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1656,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1657,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1658,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1659,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1660,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1661,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1662,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1663,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1664,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1665,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1666,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1667,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1668,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1669,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1670,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1671,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1672,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1673,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1674,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1675,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1676,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1677,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1678,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1679,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1680,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1681,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1682,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1683,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1684,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1685,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1686,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1687,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1688,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1689,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1690,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1691,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1692,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1693,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1694,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1695,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1696,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1697,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1698,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1699,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1700,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1701,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1702,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1703,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1704,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1705,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1706,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1707,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1708,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1709,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1710,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1711,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1712,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1713,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1714,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1715,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1716,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1717,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1718,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1719,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1720,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1721,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1722,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1723,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1724,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1725,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1726,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1727,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1728,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1729,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1730,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1731,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1732,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1733,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1734,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1735,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1736,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1737,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1738,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1739,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1740,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1741,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1742,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1743,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1744,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1745,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1746,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1747,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1748,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1749,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1750,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1751,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1752,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1753,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1754,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1755,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1756,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1757,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1758,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1759,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1760,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1761,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1762,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1763,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1764,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1765,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1766,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1767,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1768,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1769,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1770,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1771,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1772,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1773,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1774,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1775,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1776,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1777,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1778,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1779,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1780,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1781,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1782,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1783,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1784,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1785,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1786,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1787,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1788,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1789,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1790,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1791,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1792,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1793,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1794,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1795,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1796,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1797,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1798,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1799,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1800,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1801,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1802,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1803,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1804,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1805,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1806,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1807,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1808,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1809,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1810,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1811,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1812,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1813,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1814,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1815,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1816,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1817,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1818,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1819,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1820,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1821,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1822,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1823,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1824,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1825,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1826,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1827,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1828,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1829,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1830,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1831,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1832,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1833,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1834,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1835,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1836,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1837,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1838,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1839,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1840,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1841,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1842,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1843,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1844,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1845,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1846,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1847,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1848,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1849,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1850,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1851,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1852,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1853,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1854,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1855,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1856,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1857,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1858,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1859,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1860,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1861,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1862,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1863,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1864,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1865,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1866,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1867,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1868,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1869,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1870,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1871,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1872,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1873,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1874,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1875,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1876,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1877,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1878,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1879,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1880,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1881,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1882,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1883,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1884,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1885,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1886,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1887,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1888,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1889,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1890,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1891,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1892,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1893,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1894,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1895,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1896,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1897,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1898,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1899,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1900,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1901,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1902,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1903,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1904,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1905,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1906,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1907,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1908,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1909,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1910,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1911,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1912,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1913,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1914,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1915,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1916,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1917,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1918,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1919,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1920,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1921,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1922,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1923,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1924,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1925,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1926,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1927,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1928,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1929,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1930,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1931,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1932,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1933,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1934,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1935,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1936,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1937,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1938,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1939,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1940,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1941,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1942,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1943,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1944,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1945,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1946,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1947,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1948,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1949,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1950,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1951,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1952,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1953,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1954,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1955,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1956,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1957,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1958,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1959,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1960,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1961,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1962,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1963,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1964,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1965,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1966,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1967,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1968,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1969,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1970,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1971,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1972,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1973,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1974,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1975,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1976,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1977,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1978,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1979,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1980,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1981,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1982,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1983,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1984,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1985,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1986,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1987,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1988,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1989,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1990,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1991,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1992,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1993,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1994,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1995,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1996,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 1997,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1998,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 1999,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2000,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2001,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2002,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2003,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2004,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2005,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2006,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2007,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2008,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2009,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2010,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2011,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2012,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2013,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2014,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2015,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2016,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2017,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2018,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2019,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2020,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2021,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2022,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2023,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2024,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2025,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2026,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2027,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2028,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2029,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2030,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2031,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2032,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2033,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2034,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2035,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2036,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2037,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2038,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2039,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2040,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2041,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2042,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2043,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2044,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2045,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2046,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2047,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2048,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2049,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2050,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2051,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2052,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2053,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2054,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2055,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2056,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2057,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2058,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2059,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2060,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2061,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2062,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2063,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2064,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2065,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2066,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2067,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2068,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2069,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2070,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2071,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2072,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2073,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2074,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2075,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2076,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2077,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2078,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2079,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2080,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2081,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2082,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2083,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2084,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2085,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2086,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2087,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2088,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2089,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2090,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2091,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2092,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2093,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2094,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2095,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2096,
+    "leap": true,
+    "days": 366
+  },
+  {
+    "year": 2097,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2098,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2099,
+    "leap": false,
+    "days": 365
+  },
+  {
+    "year": 2100,
+    "leap": false,
+    "days": 365
+  }
+]
