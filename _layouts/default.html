@@ -113,6 +113,8 @@
       <p>{{ 'footer_blurb' | t }}</p>
       {%- capture author_link %}{% include author.html %}{% endcapture %}
       <p>{{ 'footer_created' | t: author_link }}</p>
+      {%- capture built %}<time datetime="{{ site.time | date: '%Y-%m-%d' }}">{{ site.time | fdate: 'long' }}</time>{% endcapture %}
+      <p>{{ 'footer_published' | t: built }}</p>
       <p><a href="{{ '/about/' | loc | relative_url }}">{{ 'nav_about' | t }}</a> · <a href="{{ '/contact/' | loc | relative_url }}">{{ 'nav_contact' | t }}</a> · <a href="https://github.com/michaeldhart/eyes-on-hawkeye">{{ 'footer_source' | t }}</a> · {% if page.lang == "es" %}<a href="{{ en_url | relative_url }}" hreflang="en" lang="en" data-setlang="en">English</a>{% else %}<a href="{{ es_url | relative_url }}" hreflang="es" lang="es" data-setlang="es">Español</a>{% endif %}</p>
     </div>
   </footer>
