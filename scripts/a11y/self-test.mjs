@@ -46,6 +46,18 @@ const TWO_PAGE = `<!doctype html><html lang="en"><head><title>Two</title></head>
 <img src="b.png">
 </main></body></html>`;
 
+// Passes in a light colour scheme and fails colour contrast only in a dark one.
+const DARK_ONLY_PAGE = `<!doctype html><html lang="en"><head><title>Dark only</title>
+<style>@media (prefers-color-scheme: dark) { body { background: #888; color: #777; } }</style></head><body><main>
+<h1>Dark only</h1>
+<p>Low contrast only in the dark scheme</p>
+</main></body></html>`;
+
+// Tries to register a service worker; the audit must not let one register.
+const SW_PAGE = `<!doctype html><html lang="en"><head><title>Service worker</title></head><body><main>
+<h1>Service worker</h1>
+</main></body></html>`;
+
 const externalPage = (url) => `<!doctype html><html lang="en"><head><title>External</title></head><body><main>
 <h1>External</h1>
 <img src="${url}" alt="An external image">
@@ -97,6 +109,11 @@ export async function selfTest() {
     res.end('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>');
   });
   await listen(external);
+  // A port nothing listens on: a request to it fails outright, with no HTTP status.
+  const refused = createServer();
+  await listen(refused);
+  const refusedBase = `http://127.0.0.1:${refused.address().port}`;
+  await new Promise((resolve) => refused.close(resolve));
   const externalBase = `http://127.0.0.1:${external.address().port}`;
   const pagesByPath = {
     '/bad/': BAD_PAGE,
@@ -107,8 +124,19 @@ export async function selfTest() {
     '/two/': TWO_PAGE,
     '/ext/': externalPage(`${externalBase}/pic.svg`),
     '/boomy/': scriptPage(`${externalBase}/boom.js`),
+    '/darkonly/': DARK_ONLY_PAGE,
+    '/sw/': SW_PAGE,
+    '/refused/': scriptPage(`${refusedBase}/never.js`),
   };
+  // How many times each path was requested, and a path that always drops the connection.
+  const hits = new Map();
   const site = createServer((req, res) => {
+    hits.set(req.url, (hits.get(req.url) ?? 0) + 1);
+    if (req.url === '/dead/') return req.socket.destroy();
+    if (req.url === '/sw.js') {
+      res.writeHead(200, { 'content-type': 'text/javascript' });
+      return res.end("self.addEventListener('fetch', () => {});");
+    }
     const fixture = req.url.match(/^\/(ok[0-9]*)(\/.*)$/);
     let body = pagesByPath[req.url];
     if (fixture && fixture[2] === '/sitemap.xml') body = sitemapXml(fixture[1]);
@@ -231,6 +259,11 @@ export async function selfTest() {
     const missingPage = await run(['/missing/']);
     test('404 page fails with the status', missingPage.failures.some((f) => /HTTP 404/.test(f)), missingPage.failures.join('; ') || 'no failure reported');
 
+    test('a 404 is requested once, not retried', hits.get('/missing/') === 1, `requests: ${hits.get('/missing/')}`);
+
+    const dead = await run(['/dead/']);
+    test('a connection that always drops fails after exactly one retry (two requests)', dead.failures.length === 1 && hits.get('/dead/') === 2, `${dead.failures.join('; ')} | requests: ${hits.get('/dead/')}`);
+
     const hermetic = await run(['/ext/']);
     test('external requests are blocked and counted', hermetic.blocked.size >= 1 && externalHits === 0 && hermetic.failures.length === 0, `blocked hosts: ${hermetic.blocked.size}, external hits: ${externalHits}`);
 
@@ -248,6 +281,30 @@ export async function selfTest() {
       timeoutMs: 1500,
     });
     test('a failing allowed request is named as a network problem', failing.failures.some((f) => /network problem, not an accessibility finding/.test(f) && /boom\.js/.test(f)), failing.failures.join('; ') || 'no failure reported');
+
+    const refusedRun = await run(['/refused/'], {
+      allowUrls: new Set([`${refusedBase}/never.js`]),
+      states: [{ name: 'never', path: '/refused/', viewport: { width: 800, height: 600 }, enter: async (page) => (await page.locator('#never').waitFor(), true) }],
+      timeoutMs: 1500,
+    });
+    test('an allowed request that cannot connect is named as a network problem', refusedRun.failures.some((f) => /network problem, not an accessibility finding/.test(f) && /never\.js/.test(f)), refusedRun.failures.join('; ') || 'no failure reported');
+
+    const unreached = await run(['/clean/'], { states: [{ name: 'unreachable', path: '/clean/', viewport: { width: 800, height: 600 }, enter: async () => false }] });
+    test('a state that is not reached fails the run', unreached.failures.some((f) => /state unreachable/.test(f) && /could not reach the state to audit/.test(f)) && unreached.audits === 1, `${unreached.failures.join('; ')} | audits: ${unreached.audits}`);
+
+    const darkRun = await run(['/darkonly/'], { schemes: ['dark'] });
+    const lightRun = await run(['/darkonly/'], { schemes: ['light'] });
+    test('the dark colour scheme is really applied', darkRun.failures.some((f) => f.endsWith(': color-contrast')) && lightRun.failures.length === 0, `dark: ${darkRun.failures.join('; ') || 'none'} | light: ${lightRun.failures.join('; ') || 'none'}`);
+
+    const noWorker = await run(['/sw/'], {
+      // With workers blocked, register() still resolves but nothing is registered (checked by hand against Playwright 1.65).
+      states: [{ name: 'no-worker', path: '/sw/', viewport: { width: 800, height: 600 }, enter: (page) => page.evaluate(async () => {
+        await navigator.serviceWorker.register('/sw.js').catch(() => {});
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        return (await navigator.serviceWorker.getRegistrations()).length === 0;
+      }) }],
+    });
+    test('service workers cannot register during the audit', noWorker.failures.length === 0, noWorker.failures.join('; ') || 'no failure reported');
 
     const countGuard = await run(['/clean/'], { expectAudits: 2 });
     test('audit-count guard fails when fewer audits ran', countGuard.failures.some((f) => /expected 2 audits/.test(f)), countGuard.failures.join('; ') || 'no failure reported');
