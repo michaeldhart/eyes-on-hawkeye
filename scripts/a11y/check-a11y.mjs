@@ -99,7 +99,14 @@ function parseArgs(argv) {
 
 const opts = parseArgs(args);
 if (opts.has('--self-test')) {
-  process.exit(await (await import('./self-test.mjs')).selfTest());
+  let code;
+  try {
+    code = await (await import('./self-test.mjs')).selfTest();
+  } catch (e) {
+    console.log(`Self-test could not run: ${e.message.split('\n')[0]}`);
+    code = 2;
+  }
+  process.exit(code);
 }
 const baseArg = opts.get('--base-url');
 if (!baseArg) usageError();

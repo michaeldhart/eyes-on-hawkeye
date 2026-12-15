@@ -12,6 +12,14 @@ import { ALLOWED_URLS, DAY_MS, LANGS, discoverPages, exitCodeFor, runAudit, vali
 
 const SELF = join(dirname(fileURLToPath(import.meta.url)), 'check-a11y.mjs');
 
+// A hung child must not eat the CI job (15 minutes): each command-line case gets at most CLI_TIMEOUT_MS,
+// and once the whole self-test has used its budget the remaining cases fail at once instead of waiting.
+const CLI_TIMEOUT_MS = 60000;
+const BUDGET_MS = 300000;
+
+// How long a command-line case may still run: the usual cap, less if the budget is nearly spent, 0 if spent.
+export const timeLeft = (deadline, now = Date.now(), cap = CLI_TIMEOUT_MS) => Math.max(0, Math.min(cap, deadline - now));
+
 const BAD_PAGE = `<!doctype html><html><head><title>Bad page</title></head><body>
 <img src="x.png">
 <button></button>
@@ -72,6 +80,7 @@ const sitemapXml = (variant) => {
 const listen = (server) => new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 
 export async function selfTest() {
+  const deadline = Date.now() + Number(process.env.A11Y_SELFTEST_BUDGET_MS ?? BUDGET_MS);
   const results = [];
   const test = (name, ok, detail = '') => results.push({ name, ok, detail });
 
@@ -126,9 +135,13 @@ export async function selfTest() {
   writeFileSync(emptyFile, JSON.stringify({ exceptions: [] }));
   // Not spawnSync: this process also serves the fixture site, so it must stay responsive.
   const cli = (...args) =>
+    cliWith({}, ...args);
+  const cliWith = (env, ...args) =>
     new Promise((resolve) => {
       const own = args.includes('--base-url') && !args.includes('--exceptions') ? ['--exceptions', emptyFile] : [];
-      execFile(process.execPath, [SELF, ...own, ...args], { timeout: 180000 }, (err, stdout, stderr) => {
+      const timeout = timeLeft(deadline);
+      if (!timeout) return resolve({ code: -1, out: 'the self-test used up its time budget' });
+      execFile(process.execPath, [SELF, ...own, ...args], { timeout, env: { ...process.env, ...env } }, (err, stdout, stderr) => {
         const code = !err ? 0 : err.killed ? -1 : typeof err.code === 'number' ? err.code : 1;
         resolve({ code, out: `${stdout}${stderr}` });
       });
@@ -136,6 +149,7 @@ export async function selfTest() {
 
   try {
     const breakAxe = process.env.A11Y_SELFTEST_BREAK === '1' ? { axeRules: ['document-title'] } : {};
+    if (process.env.A11Y_SELFTEST_THROW === '1') throw new Error('a case threw (A11Y_SELFTEST_THROW)'); // proves the results still print
 
     // --- the audit itself
     const bad = await run(['/bad/'], breakAxe);
@@ -303,6 +317,15 @@ export async function selfTest() {
 
     const oneDoc = await cli('--base-url', `${base}/ok1`, '--no-states');
     test('cli: a sitemap with one document page is a setup error (exit 2)', oneDoc.code === 2 && /fewer than two document pages/.test(oneDoc.out), `${oneDoc.code}: ${oneDoc.out.slice(0, 160)}`);
+
+    // --- the self-test's own failure handling
+    const noBrowser = await cliWith({ PLAYWRIGHT_BROWSERS_PATH: join(dir, 'no-browsers') }, '--self-test');
+    test('self-test: a missing browser is a setup error (exit 2, no stack trace)', noBrowser.code === 2 && /Self-test could not run/.test(noBrowser.out) && !/\n\s+at /.test(noBrowser.out), `${noBrowser.code}: ${noBrowser.out.slice(0, 200)}`);
+    const thrown = await cliWith({ A11Y_SELFTEST_THROW: '1' }, '--self-test');
+    test('self-test: a case that throws fails the run and the results still print', thrown.code === 1 && /FAIL the self-test ran to the end: a case threw/.test(thrown.out) && /Self-test FAILED/.test(thrown.out), `${thrown.code}: ${thrown.out.slice(0, 200)}`);
+    test('self-test: a command-line case waits at most the cap, less near the end, and not at all after it', timeLeft(1e9, 0) === 60000 && timeLeft(5000, 0) === 5000 && timeLeft(0, 5) === 0, `${timeLeft(1e9, 0)} ${timeLeft(5000, 0)} ${timeLeft(0, 5)}`);
+  } catch (e) {
+    test('the self-test ran to the end', false, e.message.split('\n')[0]);
   } finally {
     await browser.close();
     site.close();
