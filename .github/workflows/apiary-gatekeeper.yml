@@ -5,7 +5,7 @@ name: Apiary gatekeeper
 # Turn off without removing: set the repository variable APIARY_GATEKEEPER to "off".
 on:
   issues:
-    types: [opened, labeled, unlabeled]
+    types: [opened, labeled, unlabeled, closed]
 permissions:
   contents: read
   issues: write
@@ -18,6 +18,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: michaeldhart/apiary/actions/gatekeeper@be2ff729bbfacbd60affe931da906d5b56d7bfb0
+      - uses: michaeldhart/apiary/actions/gatekeeper@ab5f8aff0ed519b73c6960956e1ce230e9e3eb79
         with:
           switch: ${{ vars.APIARY_GATEKEEPER }}
