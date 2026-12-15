@@ -125,6 +125,13 @@ const MOBILE = { width: 375, height: 812 };
 // what was blocked; update the URL here (a gate change, reviewed by the owner).
 export const ALLOWED_URLS = new Set(['https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js']);
 
+// Hosts a production build loads on purpose (the analytics script) and this audit always blocks.
+// They are never why a page failed, so the failure hint does not name them.
+export const KNOWN_BLOCKED_HOSTS = new Set(['gc.zgo.at']);
+
+// Loading a page may take this long however short the wait for a state is.
+const NAVIGATION_TIMEOUT_MS = 30000;
+
 const withPrefix = (prefix, path) => (path === '/' ? `${prefix}/` : `${prefix}${path}`);
 
 async function open(page, url) {
@@ -188,7 +195,7 @@ function describeViolation(v) {
 
 // Run the audit over pages x languages x schemes, plus the states. Returns the counts and the
 // failures; the caller decides the exit code (see exitCodeFor).
-export async function runAudit({ browser, base, pages, states, langs = LANGS, schemes = SCHEMES, exceptions, expectAudits, axeRules, allowUrls = ALLOWED_URLS, timeoutMs = 30000, log = console.log }) {
+export async function runAudit({ browser, base, pages, states, langs = LANGS, schemes = SCHEMES, exceptions, expectAudits, axeRules, allowUrls = ALLOWED_URLS, knownBlocked = KNOWN_BLOCKED_HOSTS, timeoutMs = 30000, log = console.log }) {
   const failures = [];
   const blocked = new Map();
   const allowed = new Map();
@@ -214,15 +221,18 @@ export async function runAudit({ browser, base, pages, states, langs = LANGS, sc
     });
     const page = await context.newPage();
     page.setDefaultTimeout(timeoutMs);
+    page.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT_MS);
     page.on('requestfailed', (req) => allowUrls.has(req.url()) && failedAllowed.add(req.url()));
     page.on('response', (res) => allowUrls.has(res.url()) && res.status() >= 400 && failedAllowed.add(res.url()));
     // Say what probably went wrong when a page or state fails to load.
-    const hint = () =>
-      failedAllowed.size
+    const hint = () => {
+      const unexpected = [...pageBlocked].filter((h) => !knownBlocked.has(h));
+      return failedAllowed.size
         ? ` (a required third-party request failed: ${[...failedAllowed].join(', ')}; a network problem, not an accessibility finding)`
-        : pageBlocked.size
-          ? ` (requests blocked on this page: ${[...pageBlocked].join(', ')})`
+        : unexpected.length
+          ? ` (requests blocked on this page: ${unexpected.join(', ')})`
           : '';
+    };
     try {
       await open(page, `${base}${path}`);
       if (enter && !(await enter(page))) {
@@ -242,7 +252,7 @@ export async function runAudit({ browser, base, pages, states, langs = LANGS, sc
         failures.push(`${label}: ${v.id}`);
       }
     } catch (e) {
-      const message = `${e.message.split('\n')[0]}${hint()}`;
+      const message = `${e.message.split('\n')[0]}${e.noRetry ? '' : hint()}`; // a bad status is not a loading problem
       failures.push(`${label}: ${message}`);
       log(`FAIL ${label} (${message})`);
     } finally {

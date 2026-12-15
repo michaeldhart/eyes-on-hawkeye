@@ -8,7 +8,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ALLOWED_URLS, DAY_MS, LANGS, discoverPages, exitCodeFor, runAudit, validateExceptions } from './audit.mjs';
+import { ALLOWED_URLS, DAY_MS, KNOWN_BLOCKED_HOSTS, LANGS, discoverPages, exitCodeFor, runAudit, validateExceptions } from './audit.mjs';
 
 const SELF = join(dirname(fileURLToPath(import.meta.url)), 'check-a11y.mjs');
 
@@ -126,6 +126,8 @@ export async function selfTest() {
     '/boomy/': scriptPage(`${externalBase}/boom.js`),
     '/darkonly/': DARK_ONLY_PAGE,
     '/sw/': SW_PAGE,
+    '/slow/': GOOD_PAGE,
+    '/missing-ext/': externalPage(`${externalBase}/pic.svg`),
     '/refused/': scriptPage(`${refusedBase}/never.js`),
   };
   // How many times each path was requested, and a path that always drops the connection.
@@ -133,6 +135,8 @@ export async function selfTest() {
   const site = createServer((req, res) => {
     hits.set(req.url, (hits.get(req.url) ?? 0) + 1);
     if (req.url === '/dead/') return req.socket.destroy();
+    if (req.url === '/slow/') return setTimeout(() => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(GOOD_PAGE); }, 2500);
+    if (req.url === '/missing-ext/') { res.writeHead(404, { 'content-type': 'text/html' }); return res.end(pagesByPath[req.url]); }
     if (req.url === '/sw.js') {
       res.writeHead(200, { 'content-type': 'text/javascript' });
       return res.end("self.addEventListener('fetch', () => {});");
@@ -264,6 +268,9 @@ export async function selfTest() {
     const dead = await run(['/dead/']);
     test('a connection that always drops fails after exactly one retry (two requests)', dead.failures.length === 1 && hits.get('/dead/') === 2, `${dead.failures.join('; ')} | requests: ${hits.get('/dead/')}`);
 
+    const slow = await run(['/slow/'], { timeoutMs: 1500 });
+    test('a slow page load is not cut off by the short wait used for states', slow.failures.length === 0 && slow.audits === 1, slow.failures.join('; ') || `audits: ${slow.audits}`);
+
     const hermetic = await run(['/ext/']);
     test('external requests are blocked and counted', hermetic.blocked.size >= 1 && externalHits === 0 && hermetic.failures.length === 0, `blocked hosts: ${hermetic.blocked.size}, external hits: ${externalHits}`);
 
@@ -305,6 +312,16 @@ export async function selfTest() {
       }) }],
     });
     test('service workers cannot register during the audit', noWorker.failures.length === 0, noWorker.failures.join('; ') || 'no failure reported');
+
+    const hintState = (path) => ({ name: 'unreachable', path, viewport: { width: 800, height: 600 }, enter: async () => false });
+    const hinted = await run(['/clean/'], { states: [hintState('/clean/')] });
+    const hintedExt = await run(['/clean/'], { states: [hintState('/ext/')] });
+    test('a state that is not reached names the other-origin requests that were blocked', hintedExt.failures.some((f) => /state unreachable.*requests blocked on this page: 127\.0\.0\.1:\d+\)/.test(f)) && !hinted.failures.some((f) => /blocked on this page/.test(f)), `${hintedExt.failures.join('; ')} | ${hinted.failures.join('; ')}`);
+    const expected = await run(['/clean/'], { states: [hintState('/ext/')], knownBlocked: new Set([new URL(externalBase).host]) });
+    test('a host the site loads on purpose is left out of the blocked-requests hint', expected.failures.some((f) => /state unreachable/.test(f)) && !expected.failures.some((f) => /blocked on this page/.test(f)), expected.failures.join('; ') || 'no failure reported');
+    const status = await run(['/missing-ext/']);
+    test('a bad HTTP status does not get a blocked-requests hint', status.failures.some((f) => /HTTP 404/.test(f)) && !status.failures.some((f) => /blocked on this page/.test(f)), status.failures.join('; ') || 'no failure reported');
+    test('the hosts known to be blocked are exactly the production analytics script host', KNOWN_BLOCKED_HOSTS.size === 1 && KNOWN_BLOCKED_HOSTS.has('gc.zgo.at'), [...KNOWN_BLOCKED_HOSTS].join(', '));
 
     const countGuard = await run(['/clean/'], { expectAudits: 2 });
     test('audit-count guard fails when fewer audits ran', countGuard.failures.some((f) => /expected 2 audits/.test(f)), countGuard.failures.join('; ') || 'no failure reported');
