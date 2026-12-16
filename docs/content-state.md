@@ -2,7 +2,7 @@
 
 *Moved out of `CLAUDE.md` so the always-loaded file stays short. Read this when ingesting a document or checking what is already on the site. Update the table and counts here after each ingest. Text is unchanged.*
 
-Six documents from https://www.belvidereil.gov/recent-data-center-information/ (released September and October 2026):
+Eight documents from https://www.belvidereil.gov/recent-data-center-information/ (released September to November 2026):
 
 | Slug | What it is |
 |---|---|
@@ -12,6 +12,8 @@ Six documents from https://www.belvidereil.gov/recent-data-center-information/ (
 | `communications-2024-2026` | 313-page email compilation (`compilation: true`); broken into 31 timeline entries in `_entries/` covering Nov 2024 to Jul 2026 |
 | `additional-foia-documents` | 67-page second compilation (posted Oct 2026), Sep 4 to Oct 26, 2026; 8 entries. Mostly aldermen and residents, none from or to the developer: the Oct 21 two-alderman agenda request (Brereton, Albertini), residents' emails and fact sheets, a Growth Dimensions committee packet, and an Alderman Peterson exchange. Names stay visible (user decision for private residents too). The OCR text omits personal emails, phone numbers, a home address and an IP address (marked in a site note at the top); the PDF is untouched |
 | `datawatt-letter-to-council` | 5 pages, Oct 29, 2026: email from Datawatt CEO David Halligan to the mayor and City Attorney with a letter to the mayor and City Council (power is the "most critical priority", no applications filed, closed-loop cooling, no tax incentives, open public forum) and two 20-year property tax tables. The tables (pp. 4–5) are sideways and too blurry to read, so the OCR text describes them and quotes no figures; the summary points to the PDF (user decision). Halligan's phone number is omitted from the OCR text |
+| `farm-bureau-letter` | 4 pages: Oct 27 email and Oct 26 letter from the Winnebago-Boone Farm Bureau to the mayor and aldermen recommending data center rules. Does not name Project Hawkeye |
+| `communications-oct-nov-2026` | 144-page compilation, Oct 13 to Nov 12, 2026 (the city's filename says Nov 16); 17 entries. Residents' website messages and aldermen's replies, the Nov 2 agenda with Res. #2026-24 (cease talks with Datawatt; the outcome is not in the records), Datawatt's letter again, Michael Hart's Nov 9 email about this site, and Gramkowski's Nov 10 ordinance request. Tax table pages are described, not transcribed |
 
 The procedure for adding any new city document lives in the project skill `.claude/skills/add-city-document/SKILL.md` (use it; this file holds the conventions behind it). Decisions made while adding the October 2026 releases: names stay visible even for private residents (the records are public); the OCR text leaves out personal emails, phone numbers, home addresses and IP addresses (marked by a site note on page 1; the PDF is untouched); sideways or blurry tables are described, not transcribed, with figures left to the PDF; no pronouns are used for people whose pronouns the records don't give (Spanish uses neutral phrasing); contested claims are attributed to whoever made them.
 
