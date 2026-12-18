@@ -84,10 +84,18 @@
     ol.className = 'tl-dots';
     ol.setAttribute('aria-label', T('tl_dots_label'));
     var lanes = [];
+    var maxLanes = Math.max(1, Math.floor((wrap.clientWidth - LANE0 - 12) / SLOT) + 1);   // vertical layout: lanes that fit
     shown.forEach(function (it, idx) {
       var x = PAD + (t(it.date) - start) / DAY * pxPerDay;
       var lane = 0;
       while (lanes[lane] !== undefined && x - lanes[lane] < SLOT) lane++;
+      // Vertical layout has only so much width. When every lane is taken, use the lane that has been free longest
+      // and nudge the dot down just far enough that the 24px targets do not overlap; order stays the same.
+      if (V && lane >= maxLanes) {
+        lane = 0;
+        for (var k = 1; k < maxLanes; k++) if (lanes[k] === undefined || lanes[k] < lanes[lane]) lane = k;
+        x = Math.max(x, lanes[lane] + SLOT);
+      }
       lanes[lane] = x;
       var li = document.createElement('li');
       if (V) { li.style.top = x + 'px'; li.style.left = (LANE0 + lane * SLOT) + 'px'; }
@@ -102,7 +110,11 @@
       b.setAttribute('aria-pressed', selected === it ? 'true' : 'false');
       b.tabIndex = -1;
       b.innerHTML = shapeSvg(it.type, 22);
-      b.addEventListener('click', function () { rover = idx; select(it); });
+      b.addEventListener('click', function () {
+        rover = idx; select(it);
+        // On a phone the card sits below the timeline; bring the timeline to the top of the screen so both show.
+        if (vert()) wrap.scrollIntoView({ block: 'start' });
+      });
       li.appendChild(b);
       ol.appendChild(li);
       buttons.push(b);
