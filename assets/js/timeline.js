@@ -12,6 +12,10 @@
   var buttons = [];      // dot buttons, in time order, for the records currently shown
   var shown = [];        // the records currently shown, same order as buttons
   var rover = 0;         // index of the one dot that is a tab stop
+  // The one breakpoint: portrait phones get a vertical axis. Keep in step with the @media block in site.css.
+  var mq = window.matchMedia('(max-width: 640px)');
+  function vert() { return mq.matches; }
+  var LANE0 = 72;        // vertical layout: x of the first dot lane (axis and labels sit to its left)
 
   var colors = {}, labels = {}, shapes = {};
   var typeData = JSON.parse(wrap.dataset.types || '{}');
@@ -50,8 +54,10 @@
     var all = items.map(function (i) { return t(i.date); });
     var start = new Date(Math.min.apply(null, all)); start = Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1);
     var endD = new Date(Math.max.apply(null, all) + 31 * DAY); var end = Date.UTC(endD.getUTCFullYear(), endD.getUTCMonth(), 1);
-    var width = Math.max(wrap.clientWidth, (end - start) / DAY * pxPerDay + PAD * 2);
-    inner.style.width = width + 'px';
+    var V = vert();
+    var span = (end - start) / DAY * pxPerDay + PAD * 2;
+    if (V) { inner.style.width = ''; inner.style.height = Math.max(wrap.clientHeight, span) + 'px'; }
+    else { inner.style.height = ''; inner.style.width = Math.max(wrap.clientWidth, span) + 'px'; }
 
     // axis: month ticks and year labels. Decorative for assistive tech (the list view has the dates).
     var axis = document.createElement('div');
@@ -62,7 +68,7 @@
       var isYear = m.getUTCMonth() === 0;
       var tick = document.createElement('div');
       tick.className = 'tick' + (isYear ? ' year' : '');
-      tick.style.left = x + 'px';
+      if (V) tick.style.top = x + 'px'; else tick.style.left = x + 'px';
       var mo = m.getUTCMonth();
       if (isYear || pxPerDay >= 3 || (pxPerDay >= 1 && mo % 3 === 0) || (pxPerDay < 1 && mo % 6 === 0)) {
         var lab = document.createElement('span');
@@ -84,8 +90,8 @@
       while (lanes[lane] !== undefined && x - lanes[lane] < SLOT) lane++;
       lanes[lane] = x;
       var li = document.createElement('li');
-      li.style.left = x + 'px';
-      li.style.top = (50 + lane * ROW) + 'px';
+      if (V) { li.style.top = x + 'px'; li.style.left = (LANE0 + lane * SLOT) + 'px'; }
+      else { li.style.left = x + 'px'; li.style.top = (50 + lane * ROW) + 'px'; }
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'dot';
@@ -102,7 +108,7 @@
       buttons.push(b);
     });
     inner.appendChild(ol);
-    inner.style.height = (56 + Math.max(lanes.length, 1) * ROW + 36) + 'px';
+    if (!V) inner.style.height = (56 + Math.max(lanes.length, 1) * ROW + 36) + 'px';
     inner._start = start;
     // one tab stop: the selected dot if it is shown, otherwise the first
     var sel = shown.indexOf(selected);
@@ -135,6 +141,18 @@
   wrap.addEventListener('keydown', function (e) {
     if (e.target !== wrap) return;
     var step = 120, page = wrap.clientWidth * 0.8;
+    if (vert()) {
+      page = wrap.clientHeight * 0.8;
+      if (e.key === 'ArrowDown') wrap.scrollTop += step;
+      else if (e.key === 'ArrowUp') wrap.scrollTop -= step;
+      else if (e.key === 'PageDown') wrap.scrollTop += page;
+      else if (e.key === 'PageUp') wrap.scrollTop -= page;
+      else if (e.key === 'Home') wrap.scrollTop = 0;
+      else if (e.key === 'End') wrap.scrollTop = wrap.scrollHeight;
+      else return;
+      e.preventDefault();
+      return;
+    }
     if (e.key === 'ArrowRight') wrap.scrollLeft += step;
     else if (e.key === 'ArrowLeft') wrap.scrollLeft -= step;
     else if (e.key === 'PageDown') wrap.scrollLeft += page;
@@ -149,7 +167,8 @@
     var i = shown.indexOf(it);
     if (i < 0 || !buttons[i]) return;
     var li = buttons[i].parentNode;
-    wrap.scrollLeft = Math.max(0, li.offsetLeft - wrap.clientWidth / 2);
+    if (vert()) wrap.scrollTop = Math.max(0, li.offsetTop - wrap.clientHeight / 2);
+    else wrap.scrollLeft = Math.max(0, li.offsetLeft - wrap.clientWidth / 2);
   }
 
   // Selecting updates the preview and the dots in place. It does not rebuild the timeline,
@@ -221,10 +240,12 @@
   }
 
   function zoom(f) {
-    var center = (wrap.scrollLeft + wrap.clientWidth / 2) / pxPerDay;
+    var V = vert();
+    var center = V ? (wrap.scrollTop + wrap.clientHeight / 2) / pxPerDay : (wrap.scrollLeft + wrap.clientWidth / 2) / pxPerDay;
     pxPerDay = Math.min(30, Math.max(0.1, pxPerDay * f));
     render();
-    wrap.scrollLeft = center * pxPerDay - wrap.clientWidth / 2;
+    if (V) wrap.scrollTop = center * pxPerDay - wrap.clientHeight / 2;
+    else wrap.scrollLeft = center * pxPerDay - wrap.clientWidth / 2;
     say(T(f > 1 ? 'tl_zoomed_in' : 'tl_zoomed_out'));
   }
   // Open on the earliest dot, zoomed out just enough that at least two dots are in view.
@@ -233,12 +254,14 @@
     var lead = 80;
     if (sorted.length > 1) {
       var gap = (t(sorted[1].date) - t(sorted[0].date)) / DAY;
-      if (gap > 0) pxPerDay = Math.max(0.1, Math.min(pxPerDay, (wrap.clientWidth - lead - 40) / gap));
+      var room = vert() ? wrap.clientHeight : wrap.clientWidth;
+      if (gap > 0) pxPerDay = Math.max(0.1, Math.min(pxPerDay, (room - lead - 40) / gap));
     }
     render();
     if (sorted.length) {
       var x = PAD + (t(sorted[0].date) - inner._start) / DAY * pxPerDay;
-      wrap.scrollLeft = Math.max(0, x - lead);
+      if (vert()) wrap.scrollTop = Math.max(0, x - lead);
+      else wrap.scrollLeft = Math.max(0, x - lead);
     }
   }
 
@@ -255,6 +278,15 @@
   document.getElementById('z-in').addEventListener('click', function () { zoom(1.6); });
   document.getElementById('z-out').addEventListener('click', function () { zoom(1 / 1.6); });
   window.addEventListener('hashchange', openFromHash);
+  // Crossing the breakpoint rebuilds the axis in the other direction; the selection is kept.
+  function onLayoutChange() {
+    if (!items.length) return;
+    wrap.scrollLeft = 0; wrap.scrollTop = 0;
+    openOnFirstDots();
+    if (selected) reveal(selected);
+  }
+  if (mq.addEventListener) mq.addEventListener('change', onLayoutChange);
+  else if (mq.addListener) mq.addListener(onLayoutChange);
 
   fetch(wrap.dataset.src).then(function (r) { return r.json(); }).then(function (data) {
     items = data;
