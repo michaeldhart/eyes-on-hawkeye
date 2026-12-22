@@ -127,6 +127,18 @@
       "tier": "R3"
     },
     {
+      "path": "scripts/check_pdfs.py",
+      "tier": "R3"
+    },
+    {
+      "path": "scripts/smoke_test.py",
+      "tier": "R3"
+    },
+    {
+      "path": "scripts/verify.sh",
+      "tier": "R3"
+    },
+    {
       "path": "scripts/a11y/**",
       "tier": "R3"
     },

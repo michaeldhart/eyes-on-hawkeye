@@ -28,9 +28,31 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      # The hive's own setup goes here (install dependencies, and so on). It must leave the checkout clean.
+      # Setup so the worker can run scripts/verify.sh. It must leave the checkout clean (everything it
+      # writes is git-ignored). Pinned by commit because this job holds the Claude token.
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973   # v1
+        with: { ruby-version: "3.4", bundler-cache: true }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: scripts/a11y/package-lock.json
+      - name: Install the accessibility checker
+        working-directory: scripts/a11y
+        run: npm ci --no-audit --no-fund --ignore-scripts
+      - name: Cache the browser
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('scripts/a11y/package-lock.json') }}
+      - name: Install the browser
+        working-directory: scripts/a11y
+        run: npx playwright install --with-deps chromium
       - id: build
         uses: michaeldhart/apiary/actions/build/agent@ab5f8aff0ed519b73c6960956e1ce230e9e3eb79
+        env:
+          BASH_DEFAULT_TIMEOUT_MS: "600000"   # verify.sh takes a few minutes; the default limit is two
+          BASH_MAX_TIMEOUT_MS: "600000"
         with:
           claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           switch: ${{ vars.APIARY_BUILD }}
@@ -38,6 +60,7 @@ jobs:
             Bash(python3 scripts/check_people.py)
             Bash(python3 scripts/check_i18n.py)
             Bash(python3 scripts/check_pdfs.py)
+            Bash(bash scripts/verify.sh)
   post:
     needs: agent
     if: always() && needs.agent.result != 'skipped' && (needs.agent.outputs.run == 'true' || needs.agent.result != 'success')
