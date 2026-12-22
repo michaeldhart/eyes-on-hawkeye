@@ -41,8 +41,7 @@ jobs:
         with:
           ref: ${{ steps.check.outputs.head-sha }}
           persist-credentials: false
-      # The same setup as apiary-build.yml, except that caches are only restored: this job runs code from the
-      # branch, and a cache saved here would be read by jobs on main.
+      # The same setup as apiary-build.yml.
       # Setup so the worker can run scripts/verify.sh. It must leave the checkout clean (everything it
       # writes is git-ignored). Pinned by commit because this job holds the Claude token.
       - if: steps.check.outputs.run == 'true'
