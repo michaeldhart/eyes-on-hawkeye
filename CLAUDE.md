@@ -39,16 +39,17 @@ Load these on demand instead of keeping them in context.
 ## Working in this repo
 
 - Local server: `bundle exec jekyll serve --baseurl ""` (a `jekyll` config exists in `.claude/launch.json` for the preview pane). `bundle exec jekyll build` should produce no warnings.
-- Tools needed for ingest: poppler (`pdftotext`, `pdfinfo`) and `ocrmypdf`; all six city PDFs so far are scans with no text layer.
+- Tools needed for ingest: poppler (`pdftotext`, `pdfinfo`) and `ocrmypdf`; all eight city PDFs so far are scans with no text layer.
 - Git remote is SSH (`git@github.com:michaeldhart/eyes-on-hawkeye.git`). Commit messages end with the Co-Authored-By line from the session's attribution guidance.
 - Pushing to `main` deploys the live site. Commit and push when asked, and say so.
-- Fast check: `./init.sh` installs gems, runs the three check scripts (`check_people.py`, `check_i18n.py`, `check_pdfs.py`) and builds the site (about 30 seconds from a fresh clone). Accessibility (Node 22.12 or newer): `cd scripts/a11y && npm ci && npx playwright install chromium && node check-a11y.mjs --base-url http://127.0.0.1:4000` against a served `_site` (see `docs/conventions.md`). To smoke-test a running copy: `python3 scripts/smoke_test.py --base-url http://127.0.0.1:4000` (add `--hash-pdfs` to compare the PDFs the site serves).
+- Fast check: `./init.sh` installs gems, runs the three check scripts (`check_people.py`, `check_i18n.py`, `check_pdfs.py`) and builds the site (about 30 seconds from a fresh clone). Accessibility (Node 22.12 or newer): `cd scripts/a11y && npm ci && npx playwright install chromium && node check-a11y.mjs --base-url http://127.0.0.1:4000` against a served `_site` (see `docs/conventions.md`). To smoke-test a running copy: `python3 scripts/smoke_test.py --base-url http://127.0.0.1:4000` (add `--hash-pdfs` to compare the PDFs the site serves). Everything CI runs, in one command: `bash scripts/verify.sh`.
 
 ## Running under Apiary
 
 This repo is a hive of [Apiary](https://github.com/michaeldhart/apiary), an automated change pipeline; see its [hive profile](https://github.com/michaeldhart/apiary/blob/main/hives/eyes-on-hawkeye.md) for the risk rules. When a task comes from Apiary:
 
 - **Never push to `main`.** Work on a branch named `apiary/<short-name>` and open a pull request; the owner merges. (This overrides the lines above about committing and pushing.)
+- **Rework:** the owner can send a factory pull request back by commenting `/apiary rework` and what to change; the factory adds a commit to the same branch and returns the pull request to draft.
 - **Tests** go in `tests/<what>.test.mjs` (see `tests/README.md`); `bash scripts/verify.sh` and CI run them. Do not weaken or delete an existing one to make a change pass.
 - **Don't edit the factory's gates and context** unless the task explicitly says so: `.github/workflows/**`, `scripts/check_*.py`, `scripts/smoke_test.py`, `scripts/a11y/**` (the checker, its exceptions file, package manifests and `.npmrc`), `.apiary/**` (the gatekeeper's configuration: who may approve), `CLAUDE.md`, `docs/**`, `.claude/**`, `_config.yml`. Those changes are owner-reviewed (risk tier R3).
   - **Exceptions for a document-ingest task** (the `add-city-document` skill), which is expected to update `docs/content-state.md` (the content table and counts) and, in `_config.yml`, only the `overview_through` and `overview_reviewed` keys, together with an overview change the owner will approve. Nothing else in those files.
