@@ -30,7 +30,7 @@ jobs:
         with:
           persist-credentials: false
       - id: review
-        uses: michaeldhart/apiary/actions/review/agent@af43d887e3221bdd8f2dc44a81fc31ccc6a0f296
+        uses: michaeldhart/apiary/actions/review/agent@74a1d033ccdcc261cac2d429581a2d789eb2028d
         with:
           claude-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           switch: ${{ vars.APIARY_REVIEW }}
@@ -45,7 +45,7 @@ jobs:
       pull-requests: write
       statuses: write
     steps:
-      - uses: michaeldhart/apiary/actions/review/post@af43d887e3221bdd8f2dc44a81fc31ccc6a0f296
+      - uses: michaeldhart/apiary/actions/review/post@74a1d033ccdcc261cac2d429581a2d789eb2028d
         with:
           result: ${{ needs.agent.outputs.result }}
           head-sha: ${{ needs.agent.outputs.head-sha }}

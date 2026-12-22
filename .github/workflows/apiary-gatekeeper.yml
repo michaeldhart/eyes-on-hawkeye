@@ -18,6 +18,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: michaeldhart/apiary/actions/gatekeeper@af43d887e3221bdd8f2dc44a81fc31ccc6a0f296
+      - uses: michaeldhart/apiary/actions/gatekeeper@74a1d033ccdcc261cac2d429581a2d789eb2028d
         with:
           switch: ${{ vars.APIARY_GATEKEEPER }}
