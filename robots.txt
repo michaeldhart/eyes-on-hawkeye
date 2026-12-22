@@ -2,6 +2,7 @@
 layout: null
 permalink: /robots.txt
 ---
+# Community archive of public records about Project Hawkeye.
 User-agent: *
 Allow: /
 
