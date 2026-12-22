@@ -28,6 +28,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      # Nothing is cached after the worker has run: it runs code it wrote, and a cache saved here is read by jobs on
+      # main. So the npm and browser caches are only restored. setup-ruby saves the gems at install, before the worker.
       # Setup so the worker can run scripts/verify.sh. It must leave the checkout clean (everything it
       # writes is git-ignored). Pinned by commit because this job holds the Claude token.
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973   # v1
@@ -35,13 +37,11 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: scripts/a11y/package-lock.json
       - name: Install the accessibility checker
         working-directory: scripts/a11y
         run: npm ci --no-audit --no-fund --ignore-scripts
-      - name: Cache the browser
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4
+      - name: Restore the browser cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830   # v4
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('scripts/a11y/package-lock.json') }}
@@ -49,7 +49,7 @@ jobs:
         working-directory: scripts/a11y
         run: npx playwright install --with-deps chromium
       - id: build
-        uses: michaeldhart/apiary/actions/build/agent@af43d887e3221bdd8f2dc44a81fc31ccc6a0f296
+        uses: michaeldhart/apiary/actions/build/agent@74a1d033ccdcc261cac2d429581a2d789eb2028d
         env:
           BASH_DEFAULT_TIMEOUT_MS: "600000"   # verify.sh takes a few minutes; the default limit is two
           BASH_MAX_TIMEOUT_MS: "600000"
@@ -74,7 +74,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ needs.agent.outputs.base-sha }}   # the commit the worker started from
-      - uses: michaeldhart/apiary/actions/build/post@af43d887e3221bdd8f2dc44a81fc31ccc6a0f296
+      - uses: michaeldhart/apiary/actions/build/post@74a1d033ccdcc261cac2d429581a2d789eb2028d
         with:
           result: ${{ needs.agent.outputs.result }}
           patch: ${{ needs.agent.outputs.patch }}
