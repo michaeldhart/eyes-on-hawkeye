@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fast "is this checkout healthy?" check: install gems, run both check scripts, build the site.
+# Fast "is this checkout healthy?" check: install gems, run the three check scripts, build the site.
 # Same checks the deploy workflow runs. Needs Ruby (see .github/workflows/pages.yml) and Python 3.
 set -euo pipefail
 cd "$(dirname "$0")"

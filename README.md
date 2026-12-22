@@ -4,7 +4,7 @@ A community-run archive of public records about the proposed data center ("Proje
 
 Live site: https://eyesonhawkeye.com (custom domain on GitHub Pages; DNS at GoDaddy)
 
-The site is a Jekyll static site with a home page, a document index, full-text search, and a horizontally scrolling timeline. Content is added by hand (by the maintainers, with Claude's help). There is no admin interface and no upload form.
+The site is a Jekyll static site with a home page, a document index, full-text search, and a timeline that scrolls sideways on wide screens and runs top to bottom on phones. Content is added by hand (by the maintainers, with Claude's help). There is no admin interface and no upload form.
 
 ## Run locally
 
@@ -14,6 +14,14 @@ bundle exec jekyll serve --baseurl ""   # http://localhost:4000
 ```
 
 Requires Ruby 3.x and Bundler. For adding documents you also need `brew install poppler ocrmypdf`.
+
+## Checks
+
+```sh
+bash scripts/verify.sh
+```
+
+Runs what CI runs: the three check scripts, a Jekyll build with no warnings, the smoke test, the accessibility check and the browser tests in [tests/](tests/README.md). It needs Node 22.12 or newer and, once, `cd scripts/a11y && npm ci && npx playwright install chromium`.
 
 ## Content model
 
@@ -93,7 +101,7 @@ Pushes to `main` build and deploy through GitHub Actions (`.github/workflows/pag
 
 ## Status and next steps
 
-- Skeleton is built and live with four documents from the city's [data center information page](https://www.belvidereil.gov/recent-data-center-information/).
+- Skeleton is built and live with eight documents from the city's [data center information page](https://www.belvidereil.gov/recent-data-center-information/).
 - **Communications file:** the 313-page email compilation is stored as one document and summarized as 31 timeline entries (Nov 2024 to Jul 2026). New compilations can be handled the same way.
 - **File storage:** PDFs live in git, with a SHA-256 fingerprint for each on its document page. Decision: stay in git until the total passes about 500 MB or a single file passes about 50 MB, then move large files to object storage (Cloudflare R2 is the likely choice). Avoid Git LFS: Pages deploys through Actions, and every deploy would pull the LFS files against the free bandwidth quota. `add_document.py` warns above 25 MB. Keep a separate backup of the originals outside GitHub.
 - The Contact page links to a Google Form (`contact_form_url` in `_config.yml`).
