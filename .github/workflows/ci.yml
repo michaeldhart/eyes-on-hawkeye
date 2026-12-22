@@ -76,3 +76,4 @@ jobs:
           done
           curl -fsS http://127.0.0.1:4001/sitemap.xml > /dev/null || { echo "::error::The local server did not answer"; cat "$RUNNER_TEMP/a11y-server.log"; exit 1; }
           node check-a11y.mjs --base-url http://127.0.0.1:4001 --expect-audits 52
+          node run-tests.mjs --base-url http://127.0.0.1:4001

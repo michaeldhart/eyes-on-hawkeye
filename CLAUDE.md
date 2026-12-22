@@ -49,6 +49,7 @@ Load these on demand instead of keeping them in context.
 This repo is a hive of [Apiary](https://github.com/michaeldhart/apiary), an automated change pipeline; see its [hive profile](https://github.com/michaeldhart/apiary/blob/main/hives/eyes-on-hawkeye.md) for the risk rules. When a task comes from Apiary:
 
 - **Never push to `main`.** Work on a branch named `apiary/<short-name>` and open a pull request; the owner merges. (This overrides the lines above about committing and pushing.)
+- **Tests** go in `tests/<what>.test.mjs` (see `tests/README.md`); `bash scripts/verify.sh` and CI run them. Do not weaken or delete an existing one to make a change pass.
 - **Don't edit the factory's gates and context** unless the task explicitly says so: `.github/workflows/**`, `scripts/check_*.py`, `scripts/smoke_test.py`, `scripts/a11y/**` (the checker, its exceptions file, package manifests and `.npmrc`), `.apiary/**` (the gatekeeper's configuration: who may approve), `CLAUDE.md`, `docs/**`, `.claude/**`, `_config.yml`. Those changes are owner-reviewed (risk tier R3).
   - **Exceptions for a document-ingest task** (the `add-city-document` skill), which is expected to update `docs/content-state.md` (the content table and counts) and, in `_config.yml`, only the `overview_through` and `overview_reviewed` keys, together with an overview change the owner will approve. Nothing else in those files.
   - If a task suggests a convention should change, describe the proposed change in the PR description instead of editing `docs/` or `CLAUDE.md`.

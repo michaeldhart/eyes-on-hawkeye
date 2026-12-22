@@ -49,7 +49,7 @@ jobs:
         working-directory: scripts/a11y
         run: npx playwright install --with-deps chromium
       - id: build
-        uses: michaeldhart/apiary/actions/build/agent@ab5f8aff0ed519b73c6960956e1ce230e9e3eb79
+        uses: michaeldhart/apiary/actions/build/agent@af43d887e3221bdd8f2dc44a81fc31ccc6a0f296
         env:
           BASH_DEFAULT_TIMEOUT_MS: "600000"   # verify.sh takes a few minutes; the default limit is two
           BASH_MAX_TIMEOUT_MS: "600000"
@@ -74,7 +74,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ needs.agent.outputs.base-sha }}   # the commit the worker started from
-      - uses: michaeldhart/apiary/actions/build/post@ab5f8aff0ed519b73c6960956e1ce230e9e3eb79
+      - uses: michaeldhart/apiary/actions/build/post@af43d887e3221bdd8f2dc44a81fc31ccc6a0f296
         with:
           result: ${{ needs.agent.outputs.result }}
           patch: ${{ needs.agent.outputs.patch }}
