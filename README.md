@@ -13,7 +13,7 @@ bundle install
 bundle exec jekyll serve --baseurl ""   # http://localhost:4000
 ```
 
-Requires Ruby 3.x and Bundler. For adding documents you also need `brew install poppler ocrmypdf`.
+Requires Ruby 3.x and Bundler. For adding documents you also need `brew install poppler ocrmypdf`. To run the site checks locally, use `bash scripts/verify.sh`.
 
 ## Content model
 
