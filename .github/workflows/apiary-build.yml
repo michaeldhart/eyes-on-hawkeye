@@ -28,7 +28,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      # Caches are only restored: the worker runs code it wrote, and a cache saved here would be read by jobs on main.
+      # Nothing is cached after the worker has run: it runs code it wrote, and a cache saved here is read by jobs on
+      # main. So the npm and browser caches are only restored. setup-ruby saves the gems at install, before the worker.
       # Setup so the worker can run scripts/verify.sh. It must leave the checkout clean (everything it
       # writes is git-ignored). Pinned by commit because this job holds the Claude token.
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973   # v1
