@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Every check CI runs on the built site, in one command: the three check scripts, a Jekyll build with
-# no warnings, the smoke test and the accessibility check. The Apiary build worker runs this so it can
+# no warnings, the smoke test, the accessibility check and the browser tests in tests/. The Apiary build worker runs this so it can
 # see a failure before it opens a pull request. CI is still the gate.
 #
 #   bash scripts/verify.sh
@@ -50,5 +50,8 @@ python3 scripts/smoke_test.py --base-url "$url" --retries 5 --retry-wait 1
 
 step "Accessibility check"
 (cd scripts/a11y && node check-a11y.mjs --base-url "$url")
+
+step "Browser tests"
+node scripts/a11y/run-tests.mjs --base-url "$url"
 
 printf '\nverify: all checks passed\n'
